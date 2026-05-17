@@ -1,0 +1,14 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "glZulobOc-xnhhd8IYwRK"
+uri = "file://workspace_export.tar.gz"
+type = "unspecified"
+title = "Project Source Export"
+
+[[outputs]]
+id = "rKSvVu3e_grIL44QJuePD"
+uri = "file://workspace_export.zip"
+type = "unspecified"
+title = "Project Source Export (ZIP)"
