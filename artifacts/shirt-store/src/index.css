@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500&family=Share+Tech+Mono&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -6,39 +6,40 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --color-background: #0d0d0d;
-  --color-foreground: #e8e0d5;
-  --color-border: #2a2a2a;
-  --color-input: #2a2a2a;
+  --color-background: #0a0a0a;
+  --color-foreground: #d4c9b8;
+  --color-border: #222222;
+  --color-input: #1c1c1c;
   --color-ring: #8b0000;
 
   --color-card: #111111;
-  --color-card-foreground: #e8e0d5;
-  --color-card-border: #2a2a2a;
+  --color-card-foreground: #d4c9b8;
+  --color-card-border: #2a2020;
 
   --color-popover: #111111;
-  --color-popover-foreground: #e8e0d5;
-  --color-popover-border: #2a2a2a;
+  --color-popover-foreground: #d4c9b8;
+  --color-popover-border: #222222;
 
   --color-primary: #8b0000;
   --color-primary-foreground: #f0eae3;
-  --color-primary-border: #8b0000;
+  --color-primary-border: #6b0000;
 
-  --color-secondary: #1a1a1a;
-  --color-secondary-foreground: #e8e0d5;
-  --color-secondary-border: #2a2a2a;
+  --color-secondary: #161616;
+  --color-secondary-foreground: #d4c9b8;
+  --color-secondary-border: #222222;
 
-  --color-muted: #1a1a1a;
-  --color-muted-foreground: #6b6b6b;
+  --color-muted: #161616;
+  --color-muted-foreground: #5a5050;
 
-  --color-accent: #1a1a1a;
-  --color-accent-foreground: #e8e0d5;
+  --color-accent: #1a1212;
+  --color-accent-foreground: #d4c9b8;
 
   --color-destructive: #8b0000;
   --color-destructive-foreground: #f0eae3;
 
   --font-sans: 'Inter', sans-serif;
   --font-serif: 'Cinzel', serif;
+  --font-mono: 'Share Tech Mono', monospace;
 
   --radius-sm: 0;
   --radius-md: 0;
@@ -48,84 +49,207 @@
 }
 
 :root, .dark {
-  --background: #0d0d0d;
-  --foreground: #e8e0d5;
-  --border: #2a2a2a;
+  --background: #0a0a0a;
+  --foreground: #d4c9b8;
+  --border: #222222;
   --card: #111111;
-  --card-foreground: #e8e0d5;
-  --card-border: #2a2a2a;
+  --card-foreground: #d4c9b8;
+  --card-border: #2a2020;
   --popover: #111111;
-  --popover-foreground: #e8e0d5;
-  --popover-border: #2a2a2a;
+  --popover-foreground: #d4c9b8;
+  --popover-border: #222222;
   --primary: #8b0000;
   --primary-foreground: #f0eae3;
-  --secondary: #1a1a1a;
-  --secondary-foreground: #e8e0d5;
-  --muted: #1a1a1a;
-  --muted-foreground: #6b6b6b;
-  --accent: #1a1a1a;
-  --accent-foreground: #e8e0d5;
+  --secondary: #161616;
+  --secondary-foreground: #d4c9b8;
+  --muted: #161616;
+  --muted-foreground: #5a5050;
+  --accent: #1a1212;
+  --accent-foreground: #d4c9b8;
   --destructive: #8b0000;
   --destructive-foreground: #f0eae3;
-  --input: #2a2a2a;
+  --input: #1c1c1c;
   --ring: #8b0000;
-  
   --radius: 0;
   --app-font-sans: 'Inter', sans-serif;
   --app-font-serif: 'Cinzel', serif;
+  --app-font-mono: 'Share Tech Mono', monospace;
 }
 
 @layer base {
   * {
     @apply border-border;
+    box-sizing: border-box;
   }
   body {
     @apply font-sans antialiased bg-background text-foreground;
     font-weight: 300;
+    background-color: #0a0a0a;
   }
   h1, h2, h3, h4, h5, h6 {
     color: #f0eae3;
     font-family: var(--app-font-serif);
-    letter-spacing: 0.15em;
-    font-weight: 400;
+    letter-spacing: 0.12em;
+    font-weight: 600;
   }
 }
 
+/* ── Noise grain overlay ─────────────────────────── */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 9999;
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  opacity: 0.03;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
 }
 
-.product-card-hover {
+/* ── Very subtle scanline ─────────────────────────── */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.07) 2px,
+    rgba(0,0,0,0.07) 4px
+  );
+}
+
+/* ── Corner bracket decoration ─────────────────────── */
+.corner-bracket {
   position: relative;
-  transition: all 600ms ease;
 }
-
-.product-card-hover::after {
+.corner-bracket::before,
+.corner-bracket::after {
   content: "";
   position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background-color: #8b0000;
-  opacity: 0;
-  transition: opacity 600ms ease;
+  width: 14px;
+  height: 14px;
+  border-color: #8b0000;
+  border-style: solid;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
 }
-
-.product-card-hover:hover::after {
+.corner-bracket::before {
+  top: 0;
+  left: 0;
+  border-width: 1px 0 0 1px;
+}
+.corner-bracket::after {
+  bottom: 0;
+  right: 0;
+  border-width: 0 1px 1px 0;
+}
+.corner-bracket:hover::before,
+.corner-bracket:hover::after {
   opacity: 1;
 }
 
-.font-serif {
-  font-family: var(--app-font-serif);
+/* ── Section heading decoration ─────────────────────── */
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.section-heading::before,
+.section-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #2a1a1a);
+}
+.section-heading::after {
+  background: linear-gradient(to left, transparent, #2a1a1a);
 }
 
-.tracking-cinzel {
+/* ── Product card hover ─────────────────────────────── */
+.product-card {
+  position: relative;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  border: 1px solid #1e1e1e;
+}
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(139, 0, 0, 0.15), 0 0 0 1px rgba(139, 0, 0, 0.25);
+  border-color: rgba(139, 0, 0, 0.3);
+}
+
+/* ── Red glow button ─────────────────────────────────── */
+.btn-horror {
+  position: relative;
+  background: #8b0000;
+  color: #f0eae3;
+  font-family: var(--app-font-serif);
   letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: 1px solid #6b0000;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+.btn-horror:hover {
+  background: #a00000;
+  box-shadow: 0 0 20px rgba(139,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+/* ── Ghost button ────────────────────────────────────── */
+.btn-ghost {
+  border: 1px solid #8b0000;
+  color: #d4c9b8;
+  font-family: var(--app-font-serif);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: transparent;
+  transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+.btn-ghost:hover {
+  background: rgba(139,0,0,0.12);
+  color: #f0eae3;
+  box-shadow: 0 0 16px rgba(139,0,0,0.2);
+}
+
+/* ── Tag chip ────────────────────────────────────────── */
+.tag-chip {
+  font-family: var(--app-font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5a5050;
+  border: 1px solid #1e1e1e;
+  padding: 2px 8px;
+  background: #0f0f0f;
+}
+
+/* ── Stats ticker ────────────────────────────────────── */
+.stat-item {
+  font-family: var(--app-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #5a5050;
+}
+.stat-item span {
+  color: #8b0000;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+/* ── Fade in animation ───────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up {
+  animation: fadeInUp 0.8s ease both;
+}
+
+/* ── Input focus style ───────────────────────────────── */
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #8b0000 !important;
 }
