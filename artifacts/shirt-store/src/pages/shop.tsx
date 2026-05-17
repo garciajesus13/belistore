@@ -29,14 +29,11 @@ export default function Shop() {
 
         {/* ── Page header ── */}
         <div className="mb-10 border-b border-[#1e1e1e] pb-8">
-          <div className="flex items-center gap-2 mb-3">
-            <span className="w-2 h-2 bg-[#8b0000] block" />
-            <span className="font-mono text-[10px] text-[#8b0000] tracking-[0.25em] uppercase">// ARCHIVO :: CATÁLOGO</span>
-          </div>
-          <div className="flex flex-col md:flex-row md:justify-between md:items-end gap-6">
-            <h1 className="font-serif text-4xl md:text-5xl text-[#f0eae3] uppercase tracking-wider">
-              TIENDA
-            </h1>
+          <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-6">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 bg-[#8b0000] block" />
+              <span className="font-mono text-[10px] text-[#8b0000] tracking-[0.25em] uppercase">// ARCHIVO :: CATÁLOGO BELISTORE</span>
+            </div>
             <div className="relative">
               <input
                 type="text"
