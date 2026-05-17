@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: #0d0d0d;
+  --color-foreground: #e8e0d5;
+  --color-border: #2a2a2a;
+  --color-input: #2a2a2a;
+  --color-ring: #8b0000;
+
+  --color-card: #111111;
+  --color-card-foreground: #e8e0d5;
+  --color-card-border: #2a2a2a;
+
+  --color-popover: #111111;
+  --color-popover-foreground: #e8e0d5;
+  --color-popover-border: #2a2a2a;
+
+  --color-primary: #8b0000;
+  --color-primary-foreground: #f0eae3;
+  --color-primary-border: #8b0000;
+
+  --color-secondary: #1a1a1a;
+  --color-secondary-foreground: #e8e0d5;
+  --color-secondary-border: #2a2a2a;
+
+  --color-muted: #1a1a1a;
+  --color-muted-foreground: #6b6b6b;
+
+  --color-accent: #1a1a1a;
+  --color-accent-foreground: #e8e0d5;
+
+  --color-destructive: #8b0000;
+  --color-destructive-foreground: #f0eae3;
+
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Cinzel', serif;
+
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius: 0;
+}
+
+:root, .dark {
+  --background: #0d0d0d;
+  --foreground: #e8e0d5;
+  --border: #2a2a2a;
+  --card: #111111;
+  --card-foreground: #e8e0d5;
+  --card-border: #2a2a2a;
+  --popover: #111111;
+  --popover-foreground: #e8e0d5;
+  --popover-border: #2a2a2a;
+  --primary: #8b0000;
+  --primary-foreground: #f0eae3;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #e8e0d5;
+  --muted: #1a1a1a;
+  --muted-foreground: #6b6b6b;
+  --accent: #1a1a1a;
+  --accent-foreground: #e8e0d5;
+  --destructive: #8b0000;
+  --destructive-foreground: #f0eae3;
+  --input: #2a2a2a;
+  --ring: #8b0000;
+  
+  --radius: 0;
+  --app-font-sans: 'Inter', sans-serif;
+  --app-font-serif: 'Cinzel', serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-weight: 300;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    color: #f0eae3;
+    font-family: var(--app-font-serif);
+    letter-spacing: 0.15em;
+    font-weight: 400;
+  }
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+}
+
+.product-card-hover {
+  position: relative;
+  transition: all 600ms ease;
+}
+
+.product-card-hover::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: #8b0000;
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.product-card-hover:hover::after {
+  opacity: 1;
+}
+
+.font-serif {
+  font-family: var(--app-font-serif);
+}
+
+.tracking-cinzel {
+  letter-spacing: 0.15em;
+}

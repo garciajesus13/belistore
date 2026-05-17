@@ -1,0 +1,18 @@
+​Actúa como un desarrollador web Senior (Front-end) especializado en diseño de interfaces de usuario (UI) para marcas de moda alternativa y "streetwear" oscuro.
+​Necesito que escribas el código completo (HTML5, CSS3 moderno y Vanilla JavaScript) para una página de aterrizaje (Landing Page) de una tienda de franelas personalizadas con impresión DTF.
+​La estética es fundamental y debe ser estrictamente:
+​Oscura y Minimalista: Utiliza el negro como color de fondo dominante (#000000 o un gris casi negro #1a1a1a). Usa mucho espacio en blanco (espacio negativo) para que la página respire, pero que sea espacio negativo oscuro.
+​Inspiración Atmosférica (Silent Hill / Berserk): No quiero elementos "gore" directos, sino la atmósfera.
+​Paleta de colores sugerida: Negro profundo, grises ceniza, y un solo color de acento para botones y precios: un rojo óxido sangre profundo (#8b0000) o un blanco hueso deslavado (#f0eae3).
+​Tipografía: Limpia pero con carácter. Sugiero tipografías tipo Serif que evoquen algo antiguo o Raw (crudo) para títulos (ej. Cinzel o IM Fell), y una Sans-serif muy limpia y delgada para el cuerpo de texto para mantener el minimalismo.
+​Efectos CSS sugeridos: Transiciones lentas y pesadas. Quizás un efecto de grano muy sutil en el fondo o bordes de tarjetas ligeramente degradados (como óxido o ceniza), pero muy leves para no romper la limpieza del diseño.
+​Requisitos Técnicos:
+​CSS: 100% responsivo (Mobile-first). Usa CSS Grid para la galería y Flexbox para el header/footer.
+​JavaScript: Integrar la lógica de un carrito de compras dinámico (agregar producto, elegir talla, calcular total y mostrar resumen).
+​Estructura de la página:
+​Header: Logo de la marca (tipografía minimalista), menú simple (Tienda, Custom, Contacto) y un icono de carrito (quizás algo más rudo que el estándar) con contador.
+​Hero Section: Una imagen de alta calidad de una franela con un diseño oscuro/crudo. Texto principal impactante y minimalista (ej: "IMPRESIÓN DTF. ESTILO INMORTAL"). Botón "VER DISEÑOS".
+​Galería de Productos: Una cuadrícula (Grid) moderna. Tarjetas de producto minimalistas. La imagen debe resaltar. Título del diseño, selector de talla (S, M, L, XL), precio en el color de acento y botón "AÑADIR".
+​Sección de Instagram: Contenedor visual que simule un feed oscuro, mostrando fotos estilo "lifestyle" con la estética de Berserk/Silent Hill. Botón "SÍGUENOS @TuMarca".
+​Footer: Enlaces y copyright.
+​Por favor, entrégame el código separado en index.html, style.css y main.js. Agrega comentarios explicando cómo la lógica del carrito actualiza el DOM oscuro.
